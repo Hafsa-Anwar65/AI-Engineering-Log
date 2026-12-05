@@ -8,7 +8,8 @@
 [Day 24](#-day-24--backpropagation--my-own-micrograd) ·
 [Day 25](#-day-25--pytorch-tensors-autograd--dataloader) ·
 [Day 26](#-day-26--the-training-loop--optimizers) ·
-[Day 27](#-day-27--batch-size-regularisation--saving-models) · Day 28
+[Day 27](#-day-27--batch-size-regularisation--saving-models) ·
+[Day 28](#-day-28--week-4-project-mlp-digit-classifier)
 
 ---
 
@@ -391,5 +392,58 @@ Save the **state_dict** (just the weights) plus the settings needed to rebuild t
 | 25 | Tensors, autograd checked against my micrograd, custom Dataset + DataLoader |
 | 26 | Full PyTorch training loop; 5 optimizers and 3 LR schedules compared |
 | 27 | Batch-size experiment; overfitting vs early stopping, dropout and batchnorm; save/load |
+
+---
+
+## 📅 Day 28 · Week 4 Project: MLP Digit Classifier
+
+**Date:** Nov 28, 2026
+**Code:** [`Day 28 - MLP Digits Project/`](./Day%2028%20-%20MLP%20Digits%20Project/)
+
+### 1. The Plan
+
+Put the whole week together in one script: data → `DataLoader` → MLP → training loop → validation every epoch → curves → fix the overfitting → save.
+
+```python
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"   # Colab GPU or my laptop
+model = MLP(dropout=0.3).to(DEVICE)
+xb, yb = xb.to(DEVICE), yb.to(DEVICE)                      # data must be on the same device
+```
+
+### 2. Reading Train vs Validation Curves
+
+![Day 28 results](./Day%2028%20-%20MLP%20Digits%20Project/results.png)
+
+| What I see | What it means |
+|---|---|
+| Both losses falling | Still learning, keep going |
+| Train falling, validation flat or rising | **Overfitting**: memorising the training set |
+| Both high and flat | Underfitting: model too small or LR wrong |
+
+My baseline: train loss fell to **0.0001** while validation loss was lowest at about epoch 25 and then **rose** to 0.202.
+
+### 3. The Fixes
+
+| Setup | Epochs | Test acc | Val loss best → final |
+|---|:-:|:-:|:-:|
+| Baseline | 150 | 0.979 | 0.161 → 0.202 |
+| Dropout 0.3 | 150 | 0.984 | 0.151 → 0.193 |
+| Weight decay 0.05 | 150 | 0.978 | 0.159 → 0.185 |
+| **Dropout + WD + early stopping** | **34** | **0.984** | **0.150 → 0.150** |
+
+- **Weight decay** (`AdamW(weight_decay=...)`) = L2 from Day 19: keeps weights small
+- **Early stopping** gave the same accuracy in **34 epochs instead of 150** (8x faster) and kept the best weights
+
+> 💡 Accuracy barely moved (97.9% → 98.4%), but the **loss** shows the problem clearly. Watch the loss curve, not just accuracy.
+
+### 4. Error Analysis
+
+Only 10 of 629 test digits wrong. The top mix-up: **8 → 1** (twice), a thin slanted 8 at 8x8 pixels.
+
+### 🛠️ What I Built
+
+| Day | Built |
+|---|---|
+| 28 | 🛠️ MLP digit classifier: 98.4% test accuracy, train vs validation curves, overfitting fixed with dropout + weight decay + early stopping, 4 tests |
 
 ---
