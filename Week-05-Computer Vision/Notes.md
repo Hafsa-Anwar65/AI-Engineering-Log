@@ -9,7 +9,8 @@
 [Day 32](#-day-32--object-detection-iou-nms-map--yolo) ·
 [Day 33](#-day-33--data-augmentation--the-sim-to-real-gap) ·
 [Day 34](#-day-34--error-analysis-speed--onnx) ·
-[Day 35](#-day-35--week-5-project-yolo-person-detector) · Day 36
+[Day 35](#-day-35--week-5-project-yolo-person-detector) ·
+[Day 36](#-day-36--week-5-review--linkedin-post-1)
 
 **Helper:** [`shapes.py`](./shapes.py) makes my synthetic shapes dataset (10 shapes, random size/position/angle + noise). No download, no real people, used on Days 31, 33 and 34.
 
@@ -389,5 +390,63 @@ Same script, my own frames: `python person_detector.py --data <my frames>`. The 
 | 33 | Augmentation pipeline; sim-to-real gap 0.67 → 0.28 |
 | 34 | Error analysis, CPU FPS, model size, ONNX export (5x faster) |
 | 35 | 🛠️ YOLO person detector: fine-tuning, mAP, per-image errors, ONNX, 4 tests |
+
+---
+
+## 📅 Day 36 · Week 5 Review + LinkedIn Post #1
+
+**Date:** Dec 6, 2026
+**Code:** [`Day 36 - Week 5 Review.py`](./Day%2036%20-%20Week%205%20Review.py)
+
+### 1. From Memory: 6/6 ✅
+
+Rewrote without looking, each checked against PyTorch/torchvision: conv output size, conv2d, YOLO label → pixel box, IoU, NMS, freezing a backbone.
+
+### 2. Interview Answers
+
+| Question | My answer |
+|---|---|
+| Why CNNs for images? | Weight sharing + local filters: far fewer weights, same edge filter works anywhere |
+| Feature extraction or fine-tuning? | Tiny data → freeze backbone, train head. More data → fine-tune all, small LR |
+| What is mAP50-95? | AP averaged over IoU 0.50 to 0.95: rewards tight boxes |
+| NMS vs confidence threshold? | NMS removes duplicates; threshold removes weak boxes. Need both |
+| Sim-to-real gap? | Augment + label some real frames. More sim data alone did nothing |
+
+### 3. Week 5 Scoreboard
+
+| Day | Experiment | Result |
+|:-:|---|---|
+| 30 | CNN vs MLP on digits | 0.987 vs 0.981, with 6,090 vs 9,610 weights |
+| 31 | Transfer, 2 examples per class | Feature extraction 0.889 vs scratch 0.652 |
+| 33 | Sim-to-real gap, 20 images/class | 0.672 → 0.284 with augmentation |
+| 34 | Small CNN in ONNX Runtime | ~5x faster, same predictions |
+| 35 | YOLO11n person detector | mAP50 0.669 (pretrained 0.729), 32 FPS on CPU |
+
+### 4. LinkedIn Post #1
+
+> 5 weeks into my AI Engineering Log, and this week I trained my first object detector. 👁️
+>
+> The plan was simple: fine-tune YOLO11n to detect people, the first thing my robot EscortBot needs to see.
+>
+> My first attempt made the model WORSE. mAP50 dropped from 0.73 to 0.32. Training every layer on just 69 images wiped out what the pretrained network already knew. Freezing the backbone and lowering the learning rate brought it back to 0.67.
+>
+> And the pretrained model still won. Why? Those test photos come from COCO, the same dataset YOLO was trained on. It had already seen them.
+>
+> What else I learned this week:
+> 🔹 Reusing a pretrained CNN beat training from scratch by 24 points with only 2 examples per class
+> 🔹 Training only on clean "simulation" images gave 18% on noisy "camera" images. Augmentation more than doubled it
+> 🔹 A model 15x bigger was 4x slower AND less accurate
+> 🔹 Exporting to ONNX made inference ~5x faster with the same predictions
+> 🔹 I wrote IoU, NMS and mAP from scratch and checked them against torchvision
+>
+> Biggest lesson: fine-tuning is not automatically better. Measure the baseline first.
+>
+> Next week: ROS 2, so this detector can run on the robot.
+>
+> Code + notes: github.com/Hafsa-Anwar65/AI-Engineering-Log
+>
+> #AIEngineering #ComputerVision #YOLO #PyTorch #Robotics #LearningInPublic
+
+📸 Attach: `Day 35 - YOLO Person Detector Project/results.png`
 
 ---

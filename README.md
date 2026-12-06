@@ -17,11 +17,11 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-35%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-35%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-35%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-36%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-36%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-36%20%2F%20162-3B82F6?style=for-the-badge)
 
-**35 / 162 days** · 21% complete
+**36 / 162 days** · 22% complete
 
-`██████░░░░░░░░░░░░░░░░░░░░░░░░`
+`███████░░░░░░░░░░░░░░░░░░░░░░░`
 
 | Week of | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -30,7 +30,7 @@
 | Nov 9 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 16 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 23 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ⬜ |
+| Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -45,17 +45,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 35 / 162
+**Days completed:** 36 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 036 | Dec 6 | Week 5 review + LinkedIn post #1 | 6/6 from-memory checks (conv, IoU, NMS, freezing), Week 5 scoreboard, LinkedIn post | [`Day 36 - Week 5 Review.py`](./Week-05-Computer%20Vision/Day%2036%20-%20Week%205%20Review.py) |
 | Day 035 | Dec 5 | 🛠️ Week 5 project | YOLO11n person detector: fine-tuned with frozen backbone (mAP50 0.67 vs pretrained 0.73), per-image errors, 32 FPS on CPU, ONNX | [`person_detector.py`](./Week-05-Computer%20Vision/Day%2035%20-%20YOLO%20Person%20Detector%20Project/) |
 | Day 034 | Dec 4 | Error analysis, speed, ONNX | Confusion + confident mistakes; small CNN 5x faster than big and more accurate; ONNX Runtime 5x faster | [`Day 34 - Error Analysis Speed and ONNX Export.py`](./Week-05-Computer%20Vision/Day%2034%20-%20Error%20Analysis%20Speed%20and%20ONNX%20Export.py) |
 | Day 033 | Dec 3 | Augmentation & the sim-to-real gap | Sim-to-real gap cut from 0.67 to 0.28 with augmentation | [`Day 33 - Data Augmentation and Sim-to-Real Gap.py`](./Week-05-Computer%20Vision/Day%2033%20-%20Data%20Augmentation%20and%20Sim-to-Real%20Gap.py) |
 | Day 032 | Dec 2 | Object detection: IoU, NMS, mAP, YOLO | IoU, NMS and AP from scratch (match torchvision); pretrained YOLO11n | [`Day 32 - Object Detection IoU NMS mAP and YOLO.py`](./Week-05-Computer%20Vision/Day%2032%20-%20Object%20Detection%20IoU%20NMS%20mAP%20and%20YOLO.py) |
 | Day 031 | Dec 1 | Pretrained CNNs & transfer learning | Feature extraction beats scratch by 24 points with 2 examples per class | [`Day 31 - Pretrained CNNs and Transfer Learning.py`](./Week-05-Computer%20Vision/Day%2031%20-%20Pretrained%20CNNs%20and%20Transfer%20Learning.py) |
 | Day 030 | Nov 30 | Convolutions, pooling, feature maps | Convolution from scratch = PyTorch; CNN beats MLP with fewer weights | [`Day 30 - Convolutions Pooling and Feature Maps.py`](./Week-05-Computer%20Vision/Day%2030%20-%20Convolutions%20Pooling%20and%20Feature%20Maps.py) |
-| Day 029 | Nov 29 | Week 4 review + labels & train/val split | YOLO label converter + checker, seeded split, data.yaml | [`Day 29 - Week 4 Review and Dataset Split.py`](./Week-05-Computer%20Vision/Day%2029%20-%20Week%204%20Review%20and%20Dataset%20Split.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -91,7 +91,7 @@ The AI brain for **EscortBot**, a ROS 2 banking-assistant robot. Each phase adds
 | 2 | Nov 8-Nov 14 | 📐 [NumPy, pandas & the math you actually use](./Week-02-NumPy%20Pandas%20Math/) | ✅ Done |
 | 3 | Nov 15-Nov 21 | 📊 [Classic machine learning with scikit-learn](./Week-03-Scikit-Learn%20ML/) | ✅ Done |
 | 4 | Nov 22-Nov 28 | 🔥 [Neural networks & PyTorch basics](./Week-04-PyTorch%20Basics/) | ✅ Done |
-| 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | 🟡 In progress |
+| 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | ✅ Done |
 | 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | ⬜ |
 | 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | ⬜ |
 | 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | ⬜ |
@@ -209,7 +209,7 @@ Click a week to see the daily topics. I tick each day off as I push it.
 - [x] **Day 33** · Thu Dec 3 · Data augmentation, small datasets, sim-to-real gap (Gazebo frames vs real camera)
 - [x] **Day 34** · Fri Dec 4 · Error analysis + speed: FPS on CPU, model size, exporting to ONNX
 - [x] **Day 35** · Sat Dec 5 · 🛠️ **Build:** fine-tune a small YOLO on my frames to detect people (and queues)
-- [ ] **Day 36** · Sun Dec 6 · 🔁 Review Week 5 + LinkedIn post #1: what I trained and its accuracy
+- [x] **Day 36** · Sun Dec 6 · 🔁 Review Week 5 + LinkedIn post #1: what I trained and its accuracy
 
 </details>
 
