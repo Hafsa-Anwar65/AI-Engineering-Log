@@ -24,6 +24,8 @@ runs/
 build/
 install/
 log/
+bags/
+*.mcap
 
 # OS / editor
 .DS_Store

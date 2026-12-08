@@ -1,0 +1,11 @@
+# Goal: walk a customer to a place in the branch
+string destination
+---
+# Result: sent once at the end
+bool success
+float64 total_seconds
+string message
+---
+# Feedback: sent while walking
+float64 distance_remaining
+float64 progress

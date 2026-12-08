@@ -1,0 +1,18 @@
+# Loaded by launch/bank_demo.launch.py. Change values here, not in the code.
+escort_desk:
+  ros__parameters:
+    branch_name: "Demo Branch, Karachi"
+    max_speed: 0.8                 # m/s, must be <= 1.2 (checked by the node)
+    time_scale: 4.0                # simulate the walk 4x faster than real time
+    destination_names: ["counter", "atm", "exit", "manager"]
+    destination_x: [4.0, 8.0, 0.0, 6.0]
+    destination_y: [2.0, -1.0, -5.0, 5.0]
+
+people_counter:
+  ros__parameters:
+    rate_hz: 2.0
+
+crowd_monitor:
+  ros__parameters:
+    threshold: 6.0
+    window: 5
