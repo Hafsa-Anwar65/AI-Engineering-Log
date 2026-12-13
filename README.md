@@ -17,11 +17,11 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-38%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-38%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-38%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-43%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-43%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-43%20%2F%20162-3B82F6?style=for-the-badge)
 
-**38 / 162 days** · 23% complete
+**43 / 162 days** · 26% complete
 
-`███████░░░░░░░░░░░░░░░░░░░░░░░`
+`████████░░░░░░░░░░░░░░░░░░░░░░`
 
 | Week of | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -31,7 +31,7 @@
 | Nov 16 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 23 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Dec 7 | 🟩 | 🟩 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -46,17 +46,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 38 / 162
+**Days completed:** 43 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 043 | Dec 13 | 🏁 Gate 1 check + Phase 2 plan | Gate 1 check as code: detector live in Gazebo + 3/3 waypoints from Python, PASSED; Phase 2 plan | [`gate1_check.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/gate1_check.py) |
+| Day 042 | Dec 12 | 🛠️ Week 6 build: bank demo | One launch: Gazebo bank + Nav2 + YOLO detector; tour reached counter, ATM, exit (3/3) with path plot | [`bank_demo.launch.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/launch/bank_demo.launch.py) |
+| Day 041 | Dec 11 | cv_bridge: YOLO as a ROS 2 node | people_detector publishes /people (vision_msgs) + /people_count, ~45 ms/frame on CPU | [`people_detector.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_perception/escort_perception/people_detector.py) |
+| Day 040 | Dec 10 | Nav2: SLAM, AMCL, goals from Python | slam_toolbox map of the branch, Nav2 config, tour with nav2_simple_commander | [`tour.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/tour.py) |
+| Day 039 | Dec 9 | Gazebo: URDF, bank world, sensors | EscortBot URDF (lidar + camera), bank branch world, ros_gz_bridge; fixed wheel-slip odometry | [`escortbot.urdf.xacro`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/urdf/escortbot.urdf.xacro) |
 | Day 038 | Dec 8 | Services, actions, parameters, launch, rosbag | Custom .srv + .action, escort desk (service + action + safe max_speed param), client, launch + YAML, rosbag, 6 tests | [`escort_desk.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_basics/escort_basics/escort_desk.py) |
 | Day 037 | Dec 7 | ROS 2 basics: nodes, topics, packages | people_counter publishes /people_count, crowd_monitor raises /crowd_alert; colcon workspace | [`crowd_monitor.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_basics/escort_basics/crowd_monitor.py) |
-| Day 036 | Dec 6 | Week 5 review + LinkedIn post #1 | 6/6 from-memory checks (conv, IoU, NMS, freezing), Week 5 scoreboard, LinkedIn post | [`Day 36 - Week 5 Review.py`](./Week-05-Computer%20Vision/Day%2036%20-%20Week%205%20Review.py) |
-| Day 035 | Dec 5 | 🛠️ Week 5 project | YOLO11n person detector: fine-tuned with frozen backbone (mAP50 0.67 vs pretrained 0.73), per-image errors, 32 FPS on CPU, ONNX | [`person_detector.py`](./Week-05-Computer%20Vision/Day%2035%20-%20YOLO%20Person%20Detector%20Project/) |
-| Day 034 | Dec 4 | Error analysis, speed, ONNX | Confusion + confident mistakes; small CNN 5x faster than big and more accurate; ONNX Runtime 5x faster | [`Day 34 - Error Analysis Speed and ONNX Export.py`](./Week-05-Computer%20Vision/Day%2034%20-%20Error%20Analysis%20Speed%20and%20ONNX%20Export.py) |
-| Day 033 | Dec 3 | Augmentation & the sim-to-real gap | Sim-to-real gap cut from 0.67 to 0.28 with augmentation | [`Day 33 - Data Augmentation and Sim-to-Real Gap.py`](./Week-05-Computer%20Vision/Day%2033%20-%20Data%20Augmentation%20and%20Sim-to-Real%20Gap.py) |
-| Day 032 | Dec 2 | Object detection: IoU, NMS, mAP, YOLO | IoU, NMS and AP from scratch (match torchvision); pretrained YOLO11n | [`Day 32 - Object Detection IoU NMS mAP and YOLO.py`](./Week-05-Computer%20Vision/Day%2032%20-%20Object%20Detection%20IoU%20NMS%20mAP%20and%20YOLO.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -93,7 +93,7 @@ The AI brain for **EscortBot**, a ROS 2 banking-assistant robot. Each phase adds
 | 3 | Nov 15-Nov 21 | 📊 [Classic machine learning with scikit-learn](./Week-03-Scikit-Learn%20ML/) | ✅ Done |
 | 4 | Nov 22-Nov 28 | 🔥 [Neural networks & PyTorch basics](./Week-04-PyTorch%20Basics/) | ✅ Done |
 | 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | ✅ Done |
-| 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | 🟡 In progress |
+| 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | ✅ Done |
 | 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | ⬜ |
 | 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | ⬜ |
 | 9 | Dec 28-Jan 3 | 🔗 [LangChain from the basics](./Week-09-LangChain%20Basics/) | ⬜ |
@@ -217,18 +217,18 @@ Click a week to see the daily topics. I tick each day off as I push it.
 <details>
 <summary><b>🤖 Week 6 · Dec 7-Dec 13 · ROS 2 for the AI brain</b></summary>
 
-**🎯 Done when:** GATE 1: my detector runs as a ROS 2 node in Gazebo and the robot reaches waypoints from Python  
+**🎯 Done when:** GATE 1: my detector runs as a ROS 2 node in Gazebo and the robot reaches waypoints from Python   ✅ **Passed Dec 13** (3/3 waypoints, detector live in sim)  
 **📖 Resources:** ROS 2 official tutorials (Humble or Jazzy, whatever my lab uses), Nav2 docs, Articulated Robotics (YouTube)  
 **🧩 Coding practice:** LeetCode easy: arrays, strings, hash maps  
 **📁 Folder:** [`Week-06-ROS2 Basics/`](./Week-06-ROS2%20Basics/)
 
 - [x] **Day 37** · Mon Dec 7 · ROS 2 from the basics: nodes, topics, publishers/subscribers in rclpy; workspaces, packages, colcon
 - [x] **Day 38** · Tue Dec 8 · Services, actions, parameters, launch files; ros2 CLI, rqt, rosbag
-- [ ] **Day 39** · Wed Dec 9 · Gazebo simulation: URDF robot model, a bank-branch world, camera & lidar sensors
-- [ ] **Day 40** · Thu Dec 10 · Nav2: mapping (slam_toolbox), localisation, sending goals from Python (nav2_simple_commander)
-- [ ] **Day 41** · Fri Dec 11 · cv_bridge: run my YOLO model as a ROS 2 node that publishes /people detections
-- [ ] **Day 42** · Sat Dec 12 · 🛠️ **Build:** Gazebo bank world, detector node publishes /people; a script drives to counter, ATM and exit
-- [ ] **Day 43** · Sun Dec 13 · 🏁 **GATE 1 check + plan Phase 2**
+- [x] **Day 39** · Wed Dec 9 · Gazebo simulation: URDF robot model, a bank-branch world, camera & lidar sensors
+- [x] **Day 40** · Thu Dec 10 · Nav2: mapping (slam_toolbox), localisation, sending goals from Python (nav2_simple_commander)
+- [x] **Day 41** · Fri Dec 11 · cv_bridge: run my YOLO model as a ROS 2 node that publishes /people detections
+- [x] **Day 42** · Sat Dec 12 · 🛠️ **Build:** Gazebo bank world, detector node publishes /people; a script drives to counter, ATM and exit
+- [x] **Day 43** · Sun Dec 13 · 🏁 **GATE 1 check + plan Phase 2**
 
 </details>
 

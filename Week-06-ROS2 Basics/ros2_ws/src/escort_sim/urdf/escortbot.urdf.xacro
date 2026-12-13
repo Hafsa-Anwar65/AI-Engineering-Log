@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<!--
+  Day 39 · EscortBot robot model (URDF via xacro)
+
+  A differential-drive base (2 wheels + 2 casters), a 2D lidar at knee
+  height for navigation, and a camera on a mast at about 1.1 m so it sees
+  people the way a person would. Gazebo plugins at the bottom make it move
+  and give it sensors.
+
+  TF tree:  base_footprint -> base_link -> {wheels, casters, lidar_link, mast_link -> camera_link -> camera_optical_link}
+-->
+<robot name="escortbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="base_l" value="0.50"/>
+  <xacro:property name="base_w" value="0.40"/>
+  <xacro:property name="base_h" value="0.20"/>
+  <xacro:property name="wheel_r" value="0.08"/>
+  <xacro:property name="wheel_w" value="0.04"/>
+  <xacro:property name="wheel_sep" value="0.46"/>
+  <xacro:property name="caster_r" value="0.04"/>
+
+  <!-- inertia helpers: physics engines need a sensible mass + inertia for every link -->
+  <xacro:macro name="box_inertia" params="m x y z">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(y*y+z*z)/12}" ixy="0" ixz="0" iyy="${m*(x*x+z*z)/12}" iyz="0" izz="${m*(x*x+y*y)/12}"/>
+    </inertial>
+  </xacro:macro>
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertial>
+      <mass value="${m}"/>
+      <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0" iyy="${m*(3*r*r+h*h)/12}" iyz="0" izz="${m*r*r/2}"/>
+    </inertial>
+  </xacro:macro>
+
+  <material name="teal"><color rgba="0.06 0.46 0.43 1"/></material>
+  <material name="dark"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="white"><color rgba="0.95 0.95 0.95 1"/></material>
+
+  <!-- base_footprint: the robot's spot on the floor (what Nav2 plans with) -->
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="${base_l} ${base_w} ${base_h}"/></geometry>
+      <material name="teal"/>
+    </visual>
+    <collision><geometry><box size="${base_l} ${base_w} ${base_h}"/></geometry></collision>
+    <xacro:box_inertia m="15.0" x="${base_l}" y="${base_w}" z="${base_h}"/>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_r + base_h/2 - 0.03}"/>
+  </joint>
+
+  <!-- two driven wheels -->
+  <xacro:macro name="wheel" params="side y">
+    <link name="${side}_wheel">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry>
+        <material name="dark"/>
+      </visual>
+      <!-- sphere, not cylinder: Gazebo's default physics (DART) gives much cleaner wheel contact -->
+      <collision>
+        <geometry><sphere radius="${wheel_r}"/></geometry>
+      </collision>
+      <xacro:cylinder_inertia m="1.0" r="${wheel_r}" h="${wheel_w}"/>
+    </link>
+    <gazebo reference="${side}_wheel">
+      <mu1>1.0</mu1>
+      <mu2>1.0</mu2>
+    </gazebo>
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${side}_wheel"/>
+      <origin xyz="0 ${y} ${-(base_h/2 - 0.03)}"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel side="left" y="${wheel_sep/2}"/>
+  <xacro:wheel side="right" y="${-wheel_sep/2}"/>
+
+  <!-- two frictionless casters (front + back) keep it level -->
+  <xacro:macro name="caster" params="name x">
+    <link name="${name}_caster">
+      <visual><geometry><sphere radius="${caster_r}"/></geometry><material name="dark"/></visual>
+      <collision><geometry><sphere radius="${caster_r}"/></geometry></collision>
+      <xacro:box_inertia m="0.2" x="0.08" y="0.08" z="0.08"/>
+    </link>
+    <joint name="${name}_caster_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${name}_caster"/>
+      <origin xyz="${x} 0 ${-(base_h/2 - 0.03) - wheel_r + caster_r}"/>
+    </joint>
+    <gazebo reference="${name}_caster">
+      <mu1>0.0</mu1>
+      <mu2>0.0</mu2>
+    </gazebo>
+  </xacro:macro>
+  <xacro:caster name="front" x="0.19"/>
+  <xacro:caster name="back" x="-0.19"/>
+
+  <!-- 2D lidar: 360 degrees, 12 m, for mapping and obstacle avoidance -->
+  <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.05" length="0.05"/></geometry><material name="dark"/></visual>
+    <collision><geometry><cylinder radius="0.05" length="0.05"/></geometry></collision>
+    <xacro:cylinder_inertia m="0.2" r="0.05" h="0.05"/>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.12 0 ${base_h/2 + 0.025}"/>
+  </joint>
+
+  <!-- mast + camera at about 1.1 m (eye height of a short adult) -->
+  <link name="mast_link">
+    <visual>
+      <origin xyz="0 0 0.4"/>
+      <geometry><box size="0.04 0.04 0.8"/></geometry>
+      <material name="white"/>
+    </visual>
+    <xacro:box_inertia m="0.5" x="0.04" y="0.04" z="0.8"/>
+  </link>
+  <joint name="mast_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="mast_link"/>
+    <origin xyz="-0.15 0 ${base_h/2}"/>
+  </joint>
+
+  <link name="camera_link">
+    <visual><geometry><box size="0.04 0.10 0.04"/></geometry><material name="dark"/></visual>
+    <xacro:box_inertia m="0.1" x="0.04" y="0.1" z="0.04"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="mast_link"/>
+    <child link="camera_link"/>
+    <origin xyz="0.03 0 0.8" rpy="0 0.1 0"/>
+  </joint>
+  <!-- image convention: z forward, x right, y down -->
+  <link name="camera_optical_link"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/>
+    <child link="camera_optical_link"/>
+    <origin rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <!-- ================= Gazebo (Harmonic) plugins + sensors ================= -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_sep}</wheel_separation>
+      <wheel_radius>${wheel_r}</wheel_radius>
+      <max_linear_acceleration>1.0</max_linear_acceleration>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>30</odom_publish_frequency>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+    </plugin>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <lidar>
+        <scan><horizontal><samples>360</samples><min_angle>-3.14159</min_angle><max_angle>3.14159</max_angle></horizontal></scan>
+        <range><min>0.35</min><max>12.0</max><resolution>0.01</resolution></range>
+        <noise><type>gaussian</type><mean>0</mean><stddev>0.01</stddev></noise>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="camera_link">
+    <sensor name="camera" type="camera">
+      <gz_frame_id>camera_optical_link</gz_frame_id>
+      <topic>camera/image_raw</topic>
+      <update_rate>10</update_rate>
+      <always_on>true</always_on>
+      <camera>
+        <camera_info_topic>camera/camera_info</camera_info_topic>
+        <horizontal_fov>1.2</horizontal_fov>
+        <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+        <clip><near>0.1</near><far>30</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+</robot>
