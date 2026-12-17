@@ -32,7 +32,7 @@
 | Nov 23 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Dec 14 | 🟥 | 🟥 | 🟥 | ⬜ | ⬜ | ⬜ | ⬜ |
+| Dec 14 | 🟥 | 🟥 | 🟥 | 🟥 | ⬜ | ⬜ | ⬜ |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
