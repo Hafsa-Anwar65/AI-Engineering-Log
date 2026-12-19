@@ -17,9 +17,9 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-43%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-43%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-43%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-0%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-44%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-44%20%2F%20162-3B82F6?style=for-the-badge)
 
-**43 / 162 days** · 26% complete
+**44 / 162 days** · 27% complete
 
 `████████░░░░░░░░░░░░░░░░░░░░░░`
 
@@ -32,6 +32,7 @@
 | Nov 23 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
+| Dec 14 | 🟩 | 🟥 | 🟥 | 🟥 | 🟥 | ⬜ | ⬜ |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -46,17 +47,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 43 / 162
+**Days completed:** 44 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 044 | Dec 14 | How the web works: HTTP, REST, JSON | Raw HTTP over a socket + a REST API for visits with only the standard library (201, 204, 400, 404, 405, 422) | [`Day 44 - How the Web Works HTTP and REST.py`](./Week-07-FastAPI%20Flask/Day%2044%20-%20How%20the%20Web%20Works%20HTTP%20and%20REST.py) |
 | Day 043 | Dec 13 | 🏁 Gate 1 check + Phase 2 plan | Gate 1 check as code: detector live in Gazebo + 3/3 waypoints from Python, PASSED; Phase 2 plan | [`gate1_check.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/gate1_check.py) |
 | Day 042 | Dec 12 | 🛠️ Week 6 build: bank demo | One launch: Gazebo bank + Nav2 + YOLO detector; tour reached counter, ATM, exit (3/3) with path plot | [`bank_demo.launch.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/launch/bank_demo.launch.py) |
 | Day 041 | Dec 11 | cv_bridge: YOLO as a ROS 2 node | people_detector publishes /people (vision_msgs) + /people_count, ~45 ms/frame on CPU | [`people_detector.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_perception/escort_perception/people_detector.py) |
 | Day 040 | Dec 10 | Nav2: SLAM, AMCL, goals from Python | slam_toolbox map of the branch, Nav2 config, tour with nav2_simple_commander | [`tour.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/tour.py) |
 | Day 039 | Dec 9 | Gazebo: URDF, bank world, sensors | EscortBot URDF (lidar + camera), bank branch world, ros_gz_bridge; fixed wheel-slip odometry | [`escortbot.urdf.xacro`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/urdf/escortbot.urdf.xacro) |
 | Day 038 | Dec 8 | Services, actions, parameters, launch, rosbag | Custom .srv + .action, escort desk (service + action + safe max_speed param), client, launch + YAML, rosbag, 6 tests | [`escort_desk.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_basics/escort_basics/escort_desk.py) |
-| Day 037 | Dec 7 | ROS 2 basics: nodes, topics, packages | people_counter publishes /people_count, crowd_monitor raises /crowd_alert; colcon workspace | [`crowd_monitor.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_basics/escort_basics/crowd_monitor.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -94,7 +95,7 @@ The AI brain for **EscortBot**, a ROS 2 banking-assistant robot. Each phase adds
 | 4 | Nov 22-Nov 28 | 🔥 [Neural networks & PyTorch basics](./Week-04-PyTorch%20Basics/) | ✅ Done |
 | 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | ✅ Done |
 | 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | ✅ Done |
-| 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | ⬜ |
+| 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | 🟡 In progress |
 | 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | ⬜ |
 | 9 | Dec 28-Jan 3 | 🔗 [LangChain from the basics](./Week-09-LangChain%20Basics/) | ⬜ |
 | 10 | Jan 4-Jan 10 | 📚 [RAG done properly](./Week-10-RAG/) | ⬜ |
@@ -243,7 +244,7 @@ Click a week to see the daily topics. I tick each day off as I push it.
 **🧩 Coding practice:** LeetCode easy->medium: two pointers, sliding window, trees  
 **📁 Folder:** [`Week-07-FastAPI Flask/`](./Week-07-FastAPI%20Flask/)
 
-- [ ] **Day 44** · Mon Dec 14 · How the web works: HTTP methods, status codes, headers, JSON, REST design; curl & Postman
+- [x] **Day 44** · Mon Dec 14 · How the web works: HTTP methods, status codes, headers, JSON, REST design; curl & Postman
 - [ ] **Day 45** · Tue Dec 15 · Flask basics: routes, request/response, templates, blueprints, a tiny API
 - [ ] **Day 46** · Wed Dec 16 · FastAPI basics: path/query params, Pydantic models, auto docs, dependency injection
 - [ ] **Day 47** · Thu Dec 17 · Databases: SQL basics, SQLite/Postgres, SQLAlchemy/SQLModel, CRUD endpoints
