@@ -17,11 +17,11 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-0%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-44%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-44%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-50%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-50%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-50%20%2F%20162-3B82F6?style=for-the-badge)
 
-**44 / 162 days** · 27% complete
+**50 / 162 days** · 30% complete
 
-`████████░░░░░░░░░░░░░░░░░░░░░░`
+`█████████░░░░░░░░░░░░░░░░░░░░░`
 
 | Week of | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -32,7 +32,7 @@
 | Nov 23 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Dec 14 | 🟩 | 🟥 | 🟥 | 🟥 | 🟥 | ⬜ | ⬜ |
+| Dec 14 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -47,17 +47,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 44 / 162
+**Days completed:** 50 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 050 | Dec 20 | 🔁 Week 7 review: Flask vs FastAPI | Same endpoint in both: 18 vs 7 lines, same bad requests compared (FastAPI turns "3" into 3); when to use each | [`Day 50 - Week 7 Review Flask vs FastAPI.py`](./Week-07-FastAPI%20Flask/Day%2050%20-%20Week%207%20Review%20Flask%20vs%20FastAPI.py) |
+| Day 049 | Dec 19 | 🛠️ Week 7 build: EscortBot Brain API v0 | FastAPI + SQLite visit log + rule-based actions, API-key auth, ROS 2 bridge node that escorts and closes the visit; 15 tests | [`Brain API v0`](./Week-07-FastAPI%20Flask/Day%2049%20-%20EscortBot%20Brain%20API%20v0/) |
+| Day 048 | Dec 18 | Auth, background tasks, async, WebSockets | API keys + JWT (401 vs 403, expired/tampered tokens), background task, asyncio.gather, WebSocket; 8 tests | [`Day 48 - Auth Background Tasks Async WebSockets.py`](./Week-07-FastAPI%20Flask/Day%2048%20-%20Auth%20Background%20Tasks%20Async%20WebSockets.py) |
+| Day 047 | Dec 17 | Databases: SQL, SQLite, SQLModel | Raw SQL (JOIN, GROUP BY), SQL injection demo, SQLModel CRUD endpoints on a .db file | [`Day 47 - Databases SQL and SQLModel.py`](./Week-07-FastAPI%20Flask/Day%2047%20-%20Databases%20SQL%20and%20SQLModel.py) |
+| Day 046 | Dec 16 | FastAPI basics | Pydantic validation (3 errors from 1 bad request), path/query params, dependency injection + overrides, OpenAPI docs | [`Day 46 - FastAPI Basics.py`](./Week-07-FastAPI%20Flask/Day%2046%20-%20FastAPI%20Basics.py) |
+| Day 045 | Dec 15 | Flask basics | Visits API with a blueprint, JSON errors, Jinja2 template, test client | [`Day 45 - Flask Basics.py`](./Week-07-FastAPI%20Flask/Day%2045%20-%20Flask%20Basics.py) |
 | Day 044 | Dec 14 | How the web works: HTTP, REST, JSON | Raw HTTP over a socket + a REST API for visits with only the standard library (201, 204, 400, 404, 405, 422) | [`Day 44 - How the Web Works HTTP and REST.py`](./Week-07-FastAPI%20Flask/Day%2044%20-%20How%20the%20Web%20Works%20HTTP%20and%20REST.py) |
-| Day 043 | Dec 13 | 🏁 Gate 1 check + Phase 2 plan | Gate 1 check as code: detector live in Gazebo + 3/3 waypoints from Python, PASSED; Phase 2 plan | [`gate1_check.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/gate1_check.py) |
-| Day 042 | Dec 12 | 🛠️ Week 6 build: bank demo | One launch: Gazebo bank + Nav2 + YOLO detector; tour reached counter, ATM, exit (3/3) with path plot | [`bank_demo.launch.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/launch/bank_demo.launch.py) |
-| Day 041 | Dec 11 | cv_bridge: YOLO as a ROS 2 node | people_detector publishes /people (vision_msgs) + /people_count, ~45 ms/frame on CPU | [`people_detector.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_perception/escort_perception/people_detector.py) |
-| Day 040 | Dec 10 | Nav2: SLAM, AMCL, goals from Python | slam_toolbox map of the branch, Nav2 config, tour with nav2_simple_commander | [`tour.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/escort_sim/tour.py) |
-| Day 039 | Dec 9 | Gazebo: URDF, bank world, sensors | EscortBot URDF (lidar + camera), bank branch world, ros_gz_bridge; fixed wheel-slip odometry | [`escortbot.urdf.xacro`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_sim/urdf/escortbot.urdf.xacro) |
-| Day 038 | Dec 8 | Services, actions, parameters, launch, rosbag | Custom .srv + .action, escort desk (service + action + safe max_speed param), client, launch + YAML, rosbag, 6 tests | [`escort_desk.py`](./Week-06-ROS2%20Basics/ros2_ws/src/escort_basics/escort_basics/escort_desk.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -95,7 +95,7 @@ The AI brain for **EscortBot**, a ROS 2 banking-assistant robot. Each phase adds
 | 4 | Nov 22-Nov 28 | 🔥 [Neural networks & PyTorch basics](./Week-04-PyTorch%20Basics/) | ✅ Done |
 | 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | ✅ Done |
 | 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | ✅ Done |
-| 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | 🟡 In progress |
+| 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | ✅ Done |
 | 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | ⬜ |
 | 9 | Dec 28-Jan 3 | 🔗 [LangChain from the basics](./Week-09-LangChain%20Basics/) | ⬜ |
 | 10 | Jan 4-Jan 10 | 📚 [RAG done properly](./Week-10-RAG/) | ⬜ |
@@ -245,12 +245,12 @@ Click a week to see the daily topics. I tick each day off as I push it.
 **📁 Folder:** [`Week-07-FastAPI Flask/`](./Week-07-FastAPI%20Flask/)
 
 - [x] **Day 44** · Mon Dec 14 · How the web works: HTTP methods, status codes, headers, JSON, REST design; curl & Postman
-- [ ] **Day 45** · Tue Dec 15 · Flask basics: routes, request/response, templates, blueprints, a tiny API
-- [ ] **Day 46** · Wed Dec 16 · FastAPI basics: path/query params, Pydantic models, auto docs, dependency injection
-- [ ] **Day 47** · Thu Dec 17 · Databases: SQL basics, SQLite/Postgres, SQLAlchemy/SQLModel, CRUD endpoints
-- [ ] **Day 48** · Fri Dec 18 · Auth (API keys, JWT basics), background tasks, async endpoints, WebSockets, tests with TestClient
-- [ ] **Day 49** · Sat Dec 19 · 🛠️ **Build:** EscortBot Brain API v0 in FastAPI + an rclpy bridge node
-- [ ] **Day 50** · Sun Dec 20 · 🔁 Review Week 7 + write-up: Flask vs FastAPI, when to use each
+- [x] **Day 45** · Tue Dec 15 · Flask basics: routes, request/response, templates, blueprints, a tiny API
+- [x] **Day 46** · Wed Dec 16 · FastAPI basics: path/query params, Pydantic models, auto docs, dependency injection
+- [x] **Day 47** · Thu Dec 17 · Databases: SQL basics, SQLite/Postgres, SQLAlchemy/SQLModel, CRUD endpoints
+- [x] **Day 48** · Fri Dec 18 · Auth (API keys, JWT basics), background tasks, async endpoints, WebSockets, tests with TestClient
+- [x] **Day 49** · Sat Dec 19 · 🛠️ **Build:** EscortBot Brain API v0 in FastAPI + an rclpy bridge node
+- [x] **Day 50** · Sun Dec 20 · 🔁 Review Week 7 + write-up: Flask vs FastAPI, when to use each
 
 </details>
 

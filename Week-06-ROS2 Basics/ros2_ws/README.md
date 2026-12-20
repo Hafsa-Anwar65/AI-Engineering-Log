@@ -20,9 +20,11 @@ ros2_ws/src/
 │   ├── config/                          bridge.yaml, slam_params.yaml, nav2_params.yaml
 │   ├── launch/                          sim, slam, nav, bank_demo (everything)
 │   └── escort_sim/                      explore.py, tour.py, plot_tour.py, gate1_check.py
-└── escort_perception/     Day 41: my YOLO detector as a ROS 2 node
-    ├── people_detector.py               /camera/image_raw -> /people, /people_count, /people/image
-    └── image_publisher.py               publish a photo as a fake camera (for tests)
+├── escort_perception/     Day 41: my YOLO detector as a ROS 2 node
+│   ├── people_detector.py               /camera/image_raw -> /people, /people_count, /people/image
+│   └── image_publisher.py               publish a photo as a fake camera (for tests)
+└── escort_brain_bridge/   Week 7 Day 49: ROS 2 <-> Brain API (FastAPI)
+    └── brain_bridge.py                  /visitor_text + /people_count -> API -> /brain/say + /escort
 ```
 
 ## 🔗 The ROS graph (Day 42 demo)
@@ -66,7 +68,11 @@ ros2 run escort_sim tour && ros2 run escort_sim plot_tour
 # Day 43: Gate 1
 ros2 run escort_sim gate1_check
 
-# tests (14)
+# Week 7: talk to the Brain API (start it first: see Week-07 Day 49)
+ros2 run escort_brain_bridge brain_bridge
+ros2 topic pub --once /visitor_text std_msgs/msg/String "{data: 'I need the ATM'}"
+
+# tests (15)
 python3 -m pytest src/*/test
 ```
 
