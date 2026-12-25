@@ -7,7 +7,8 @@
 [Day 52](#-day-52--attention--the-transformer) ·
 [Day 53](#-day-53--embeddings--cosine-similarity) ·
 [Day 54](#-day-54--vector-databases-faiss-chroma-pgvector-hnsw) ·
-Day 55 · Day 56 · Day 57
+[Day 55](#-day-55--chunking--hybrid-search) ·
+Day 56 · Day 57
 
 **Goal of the week:** search bank questions by **meaning**, not by keyword, so the robot understands "my card got eaten by the machine" without that exact sentence in its rules.
 
@@ -253,3 +254,71 @@ SELECT question FROM faq ORDER BY embedding <=> :query_vec LIMIT 3;   -- <=> = c
 ```
 
 ---
+
+## 📅 Day 55 · Chunking + Hybrid Search
+
+**Date:** Dec 25, 2026
+**Code:** [`Day 55 - Chunking and Hybrid Search.py`](./Day%2055%20-%20Chunking%20and%20Hybrid%20Search.py) · **Document:** [`docs/demo_bank_guide.md`](./docs/demo_bank_guide.md) (a made-up "Demo Bank" guide I wrote, 668 words, 15 sections)
+
+### 1. Why Chunk?
+
+The robot can't send a whole bank manual with every question (cost, Day 51), and one big vector for a whole document is too blurry to search. So: cut it into pieces, embed each piece, search the pieces.
+
+| Chunker | How | Chunks |
+|---|---|:-:|
+| Fixed 300 | Every 300 characters | 13 |
+| Fixed 300 + overlap 75 | Same, but each piece repeats the last 75 characters | 17 |
+| **By heading** | One piece per `###` section, with its `##` parent in front | 15 |
+
+Fixed size cuts facts in half:
+
+```text
+... call the helpline so we can block it and send a new one. ### Lost or stolen ca |<- cut
+```
+
+A heading chunk keeps the whole section **and its title**: `Cards > Lost or stolen card: If your card is lost or stolen, block it at once ...`
+
+### 2. BM25 (Keyword Search, by Hand)
+
+For each query word: **rare words count more** (idf), repeating a word helps less and less (k1), long chunks are penalised a little (b). Same top chunk as the `rank_bm25` library ✅
+
+### 3. Hybrid = BM25 + Semantic, Merged by Rank
+
+```python
+def rrf(*rankings, k=60):                 # Reciprocal Rank Fusion
+    for ranking in rankings:
+        for rank, idx in enumerate(ranking):
+            score[idx] += 1 / (k + rank + 1)
+```
+
+RRF only uses the **order**, so BM25 scores (0–20) and cosine scores (−1 to 1) never need to be rescaled.
+
+### 4. Results on 16 Questions in Visitor Words
+
+| Chunker | Retriever | hit@1 | hit@3 | MRR |
+|---|---|:-:|:-:|:-:|
+| Fixed 300 | BM25 | 0.38 | 0.69 | 0.56 |
+| Fixed 300 | Semantic | 0.31 | 0.69 | 0.53 |
+| Fixed 300 + overlap | Hybrid | 0.31 | 0.69 | 0.52 |
+| By heading | BM25 | 0.56 | **0.88** | 0.70 |
+| By heading | Semantic | 0.44 | 0.81 | 0.64 |
+| **By heading** | **Hybrid** | **0.69** | 0.81 | **0.76** |
+
+(hit@1 = right chunk first; MRR = 1 if first, 0.5 if second, 0.33 if third ... averaged)
+
+**What each one fixed:**
+
+| Question | BM25 alone | Semantic alone | Hybrid |
+|---|---|---|---|
+| "the machine ate my card" | ❌ "Lost or stolen card" (matched *card*) | ✅ "Card swallowed by an ATM" | ✅ |
+| "what papers do I need for a savings account" | ✅ (exact words *savings account*) | ❌ | ✅ |
+
+### 5. Lessons
+
+- **Chunking mattered more than the search method**: heading chunks beat fixed chunks with every retriever
+- **Overlap didn't help here**: the guide is short and well structured, so repeated text only made pieces look more alike. It helps more with long text that has no headings
+- **Keywords and meaning fail on different questions**, so combining them wins
+- Still missed at rank 1: 5 questions, e.g. "is there help for people in wheelchairs" (the guide says *ramp* and *disabilities*). A pretrained embedding model (Day 53's SDK path) should fix these, and Week 10 adds a **reranker**
+
+---
+
