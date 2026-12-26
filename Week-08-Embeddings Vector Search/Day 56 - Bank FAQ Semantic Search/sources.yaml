@@ -1,0 +1,8 @@
+# Public documents to add to the knowledge base.
+# fetch_sources.py downloads them into data/sources/ (git-ignored: the repo never re-publishes them).
+- name: SBP Consumer Protection FAQs
+  url: https://www.sbp.org.pk/CPD/cpd-faqs.asp
+- name: SBP complaints and Banking Mohtasib
+  url: https://www.sbp.org.pk/cpd/cpd-com.asp
+- name: SBP A Guide About Bank Accounts
+  url: https://www.sbp.org.pk/cpd/pdf/learning/A%20Guide%20About%20Bank%20Accounts.pdf

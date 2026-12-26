@@ -1,0 +1,10 @@
+scikit-learn>=1.4
+numpy
+joblib
+pyyaml
+fastapi
+uvicorn
+httpx
+pypdf
+pytest
+# optional: openai (set OPENAI_API_KEY for pretrained embeddings)

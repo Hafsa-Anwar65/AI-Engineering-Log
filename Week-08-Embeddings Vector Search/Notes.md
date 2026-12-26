@@ -8,7 +8,7 @@
 [Day 53](#-day-53--embeddings--cosine-similarity) ·
 [Day 54](#-day-54--vector-databases-faiss-chroma-pgvector-hnsw) ·
 [Day 55](#-day-55--chunking--hybrid-search) ·
-Day 56 · Day 57
+[Day 56](#-day-56--build-bank-faq-semantic-search) · Day 57
 
 **Goal of the week:** search bank questions by **meaning**, not by keyword, so the robot understands "my card got eaten by the machine" without that exact sentence in its rules.
 
@@ -319,6 +319,56 @@ RRF only uses the **order**, so BM25 scores (0–20) and cosine scores (−1 to 
 - **Overlap didn't help here**: the guide is short and well structured, so repeated text only made pieces look more alike. It helps more with long text that has no headings
 - **Keywords and meaning fail on different questions**, so combining them wins
 - Still missed at rank 1: 5 questions, e.g. "is there help for people in wheelchairs" (the guide says *ramp* and *disabilities*). A pretrained embedding model (Day 53's SDK path) should fix these, and Week 10 adds a **reranker**
+
+---
+
+## 📅 Day 56 · 🛠️ Build: Bank FAQ Semantic Search
+
+**Date:** Dec 26, 2026
+**Code:** [`Day 56 - Bank FAQ Semantic Search/`](./Day%2056%20-%20Bank%20FAQ%20Semantic%20Search/)
+
+### 1. What I Built
+
+Days 51–55 joined into one small search engine, in plain Python:
+
+```text
+documents -> chunks (by heading) -> BM25 + embeddings -> RRF -> top 3 chunks + source + section
+                                                                 -> "answerable?" else call staff
+```
+
+| Piece | From |
+|---|---|
+| Heading chunks with parent title; paragraph chunks + overlap for PDFs | Day 55 |
+| BM25 by hand | Day 55 |
+| Embedder: OpenAI SDK if there's a key, else local TF-IDF + SVD | Day 53 |
+| Reciprocal Rank Fusion | Day 55 |
+| FastAPI `/search` endpoint | Week 7 |
+
+### 2. Knowledge (and Copyright)
+
+- `demo_bank_guide.md`: my made-up Demo Bank
+- `consumer_rights_notes.md`: **my own short notes** from public SBP and Banking Mohtasib pages (complain to the bank's CMU first; after 45 days or if unhappy, go to the Banking Mohtasib; SBP's consumer protection helpline), with links
+- `fetch_sources.py` downloads the official SBP PDFs/pages into `data/sources/`, which is **git-ignored**: the repo keeps links and my notes, never copies of their documents
+
+### 3. Results
+
+| hit@1 | hit@3 | MRR | Off-topic refused | Real questions wrongly refused |
+|:-:|:-:|:-:|:-:|:-:|
+| 0.538 | **0.846** | 0.686 | **5/6** | 1/26 |
+
+### 4. What It Got Wrong
+
+| Question | What happened | Why |
+|---|---|---|
+| "what is the weather in Karachi today" | Not refused | *Karachi* matched the SBP address. A keyword hit alone shouldn't mean "answerable" |
+| "is there a charge for sending money" | Found *Transfers*, missed *Transfer fees* | Both sections share words |
+| "I live in Dubai and have a problem with my bank" | Missed *Pakistanis living abroad* | My small embedder doesn't know Dubai = abroad |
+
+> 💡 The most useful file I wrote today is `questions.json`: 32 questions with the phrase the right chunk must contain. Every change from now on (pretrained embeddings, a reranker, an LLM) gets measured on it, and a test fails if hit@3 drops below 0.8.
+
+### 5. Next
+
+Week 9: **LangChain from the basics**: an LLM writes the answer from these top 3 chunks, with the source shown to the visitor.
 
 ---
 
