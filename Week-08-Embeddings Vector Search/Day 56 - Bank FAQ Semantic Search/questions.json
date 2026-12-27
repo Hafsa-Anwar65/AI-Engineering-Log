@@ -1,7 +1,7 @@
 [
   {"q": "what papers do I need for a savings account", "answer": "original CNIC and one proof of income"},
   {"q": "I'm a student, can I open an account without a salary slip", "answer": "Students can use a student card"},
-  {"q": "how much money to open a savings account", "answer": "Rs. 1,000"},
+  {"q": "how much money to open a savings account", "answer": "minimum opening deposit is Rs. 1,000"},
   {"q": "can I open an account from my phone", "answer": "Upload a photo of both sides of your CNIC"},
   {"q": "my new card still hasn't come in the post", "answer": "within 7 working days. If it has not arrived"},
   {"q": "someone stole my card what do I do", "answer": "block it at once"},

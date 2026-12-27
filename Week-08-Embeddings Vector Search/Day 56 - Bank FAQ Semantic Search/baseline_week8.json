@@ -1,0 +1,24 @@
+{
+  "engine": "Week 8 hybrid (BM25 + local LSA)",
+  "all": {
+    "n": 50,
+    "hit@1": 0.6,
+    "hit@3": 0.82,
+    "MRR": 0.693,
+    "wrongly_refused": 6
+  },
+  "English": {
+    "n": 30,
+    "hit@1": 0.633,
+    "hit@3": 0.833,
+    "MRR": 0.722,
+    "wrongly_refused": 2
+  },
+  "Roman Urdu": {
+    "n": 20,
+    "hit@1": 0.55,
+    "hit@3": 0.8,
+    "MRR": 0.65,
+    "wrongly_refused": 4
+  }
+}

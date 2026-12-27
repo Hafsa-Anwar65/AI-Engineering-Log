@@ -8,7 +8,8 @@
 [Day 53](#-day-53--embeddings--cosine-similarity) ·
 [Day 54](#-day-54--vector-databases-faiss-chroma-pgvector-hnsw) ·
 [Day 55](#-day-55--chunking--hybrid-search) ·
-[Day 56](#-day-56--build-bank-faq-semantic-search) · Day 57
+[Day 56](#-day-56--build-bank-faq-semantic-search) ·
+[Day 57](#-day-57--week-8-review--50-question-test-set)
 
 **Goal of the week:** search bank questions by **meaning**, not by keyword, so the robot understands "my card got eaten by the machine" without that exact sentence in its rules.
 
@@ -369,6 +370,70 @@ documents -> chunks (by heading) -> BM25 + embeddings -> RRF -> top 3 chunks + s
 ### 5. Next
 
 Week 9: **LangChain from the basics**: an LLM writes the answer from these top 3 chunks, with the source shown to the visitor.
+
+---
+
+## 📅 Day 57 · 🔁 Week 8 Review + 50-Question Test Set
+
+**Date:** Dec 27, 2026
+**Code:** [`Day 57 - Week 8 Review and Test Set.py`](./Day%2057%20-%20Week%208%20Review%20and%20Test%20Set.py) · [`test_set_50.json`](./Day%2056%20-%20Bank%20FAQ%20Semantic%20Search/test_set_50.json) · [`baseline_week8.json`](./Day%2056%20-%20Bank%20FAQ%20Semantic%20Search/baseline_week8.json)
+
+### 1. From Memory: 6/6 ✅
+
+Temperature, attention rows summing to 1, cosine ignoring length, BM25 rare words, RRF, HNSW's speed/recall trade.
+
+### 2. More Documents
+
+| Document | Chunks |
+|---|:-:|
+| `demo_bank_guide.md` (accounts, cards, cash, transfers, branch) | 15 |
+| `consumer_rights_notes.md` (my notes from SBP + Banking Mohtasib pages) | 10 |
+| **new** `demo_bank_digital_banking.md` (app sign-up, PIN, bills, top-up, security) | 9 |
+| **Total** | **34** |
+
+Plus one more official source in `sources.yaml`: SBP's consumer education page (payment cards, ATM guidelines, banking glossary), downloaded on my laptop, never committed.
+
+### 3. The 50-Question Test Set
+
+- **30 English + 20 Roman Urdu**, the way visitors really talk: *"ATM machine ne mera card rakh liya"*, *"bank ne meri shikayat ka jawab nahi diya"*
+- 8 topics: accounts, cards, cash, transfers, branch, complaints, safety, digital
+- Every answer phrase checked to appear in **exactly one** chunk (I found and fixed "Rs. 1,000", which appeared twice)
+
+### 4. Baseline (Week 8 engine: BM25 + local LSA)
+
+| | n | hit@1 | hit@3 | MRR | Wrongly refused |
+|---|:-:|:-:|:-:|:-:|:-:|
+| **All** | 50 | 0.60 | **0.82** | 0.69 | 6 |
+| English | 30 | 0.63 | 0.83 | 0.72 | 2 |
+| Roman Urdu | 20 | 0.55 | 0.80 | 0.65 | 4 |
+
+| Topic | hit@3 |
+|---|:-:|
+| branch, cash, digital, safety | 1.00 |
+| cards | 0.82 |
+| accounts | 0.78 |
+| transfers | 0.50 |
+| complaints | **0.40** |
+
+### 5. What I Learned
+
+- **Roman Urdu did better than I expected (0.80)**, but only because visitors mix in English words: *card, ATM, cheque, PIN, account*. The 4 misses have none: *"naya card kab tak aayega"* worked only partly, *"maine paise bheje lekin pohanche nahi"* failed completely
+- **Complaints and transfers are weakest**: their questions use words like *ignored, missing, never arrived* that aren't in the documents
+- The Day 56 questions still score hit@3 **0.846**, and adding the third document fixed the one wrongly refused question (now 0/26)
+
+> 💡 `baseline_week8.json` is now the score to beat. Week 9 adds an LLM, Week 10 adds proper RAG (pretrained embeddings, reranking): each must show its number on the same 50 questions.
+
+### 🛠️ What I Built This Week
+
+| Day | Built |
+|---|---|
+| 51 | BPE tokenizer from scratch, cost maths, temperature/top-p, a hallucinating bigram model |
+| 52 | Attention + causal mask in NumPy (= PyTorch), one transformer block |
+| 53 | Embeddings + cosine by hand; semantic search over 10k bank questions (70% right intent) |
+| 54 | FAISS HNSW vs IVF vs exact on 200k vectors; Chroma with metadata filters |
+| 55 | 3 chunkers × 3 retrievers; heading chunks + hybrid search won |
+| 56 | 🛠️ Bank FAQ search engine: hybrid, "answerable" check, FastAPI, 8 tests |
+| 57 | 50-question English + Roman Urdu test set and the Week 8 baseline |
 
 ---
 

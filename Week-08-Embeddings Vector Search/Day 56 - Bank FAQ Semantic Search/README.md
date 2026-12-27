@@ -35,6 +35,8 @@ $ python search.py "where do I complain first about my bank"
 - "is there a charge for sending money" found the *Transfers* section but not *Transfer fees*
 - "I live in Dubai..." didn't match *Pakistanis living abroad*: the local embedder doesn't know Dubai is abroad
 
+**Day 57 update:** added `knowledge/demo_bank_digital_banking.md` (app, bills, security; now 34 chunks) and a **50-question test set** (30 English + 20 Roman Urdu) in `test_set_50.json`. Baseline in `baseline_week8.json`: hit@3 **0.82** overall (English 0.83, Roman Urdu 0.80). On `questions.json` hit@3 stays 0.846, and no real question is wrongly refused now (0/26).
+
 These are exactly what a pretrained embedding model (`OPENAI_API_KEY`) and a **reranker** (Week 10) should fix, and `questions.json` will tell me if they do.
 
 ## 📚 Knowledge
@@ -42,6 +44,7 @@ These are exactly what a pretrained embedding model (`OPENAI_API_KEY`) and a **r
 | File | What | In git? |
 |---|---|:-:|
 | `knowledge/demo_bank_guide.md` | A made-up "Demo Bank" guide I wrote (Day 55) | ✅ |
+| `knowledge/demo_bank_digital_banking.md` | Made-up Demo Bank app, bills and security guide (Day 57) | ✅ |
 | `knowledge/consumer_rights_notes.md` | My own short notes from public SBP + Banking Mohtasib pages, with links | ✅ |
 | `data/sources/` | Official SBP PDFs and pages from `sources.yaml`, downloaded by `fetch_sources.py` | ❌ git-ignored |
 
@@ -69,6 +72,7 @@ python -m pytest -v tests        # 8 tests
 | `faq_search/api.py` | FastAPI `/search` for the Brain API |
 | `search.py` | CLI: build, ask, eval |
 | `questions.json` | 32 test questions with the phrase the right chunk must contain |
+| `test_set_50.json` · `baseline_week8.json` | Day 57: 50 questions (English + Roman Urdu) and today's scores on them |
 | `tests/` | 8 tests incl. a quality floor (hit@3 ≥ 0.8) |
 
 > ⚠️ Demo Bank is not a real bank. Rules in my notes can change: always check the official SBP pages.

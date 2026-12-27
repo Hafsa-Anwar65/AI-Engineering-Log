@@ -17,11 +17,11 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-56%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-56%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-56%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-57%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-57%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-57%20%2F%20162-3B82F6?style=for-the-badge)
 
-**56 / 162 days** · 34% complete
+**57 / 162 days** · 35% complete
 
-`██████████░░░░░░░░░░░░░░░░░░░░`
+`███████████░░░░░░░░░░░░░░░░░░░`
 
 | Week of | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -33,7 +33,7 @@
 | Nov 30 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 14 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Dec 21 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | ⬜ |
+| Dec 21 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -48,17 +48,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 56 / 162
+**Days completed:** 57 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 057 | Dec 27 | 🔁 Week 8 review + 50-question test set | 3rd knowledge doc, 50-question test set (30 English + 20 Roman Urdu), baseline hit@3 0.82 (EN 0.83, Roman Urdu 0.80) | [`Day 57 - Week 8 Review and Test Set.py`](./Week-08-Embeddings%20Vector%20Search/Day%2057%20-%20Week%208%20Review%20and%20Test%20Set.py) |
 | Day 056 | Dec 26 | 🛠️ Week 8 build: bank FAQ semantic search | Hybrid search engine over my bank notes + SBP-based notes: hit@3 0.846, 5/6 off-topic refused, FastAPI /search, 8 tests | [`FAQ search`](./Week-08-Embeddings%20Vector%20Search/Day%2056%20-%20Bank%20FAQ%20Semantic%20Search/) |
 | Day 055 | Dec 25 | Chunking + hybrid search | 3 chunkers x 3 retrievers on 16 questions: heading chunks + hybrid (BM25 + semantic, RRF) best, MRR 0.76; BM25 by hand | [`Day 55 - Chunking and Hybrid Search.py`](./Week-08-Embeddings%20Vector%20Search/Day%2055%20-%20Chunking%20and%20Hybrid%20Search.py) |
 | Day 054 | Dec 24 | Vector databases: FAISS, Chroma, pgvector, HNSW | 200k vectors: HNSW ~90x faster than exact at 99% recall; Chroma with metadata filters; pgvector SQL | [`Day 54 - Vector Databases FAISS Chroma HNSW.py`](./Week-08-Embeddings%20Vector%20Search/Day%2054%20-%20Vector%20Databases%20FAISS%20Chroma%20HNSW.py) |
 | Day 053 | Dec 23 | Embeddings & cosine similarity | Cosine by hand, semantic search over 10k bank questions: right intent 70.2% (top-5 87.9%); SDK path ready | [`Day 53 - Embeddings and Cosine Similarity.py`](./Week-08-Embeddings%20Vector%20Search/Day%2053%20-%20Embeddings%20and%20Cosine%20Similarity.py) |
 | Day 052 | Dec 22 | Attention & the transformer (Q, K, V) | Attention + causal mask in NumPy = PyTorch; why sqrt(d); one transformer block with shapes | [`Day 52 - Attention and the Transformer.py`](./Week-08-Embeddings%20Vector%20Search/Day%2052%20-%20Attention%20and%20the%20Transformer.py) |
 | Day 051 | Dec 21 | Tokens, BPE, temperature, hallucination | BPE from scratch, token cost maths, temperature/top-p, a tiny model that makes up a false bank fact | [`Day 51 - Tokens BPE Sampling and Hallucination.py`](./Week-08-Embeddings%20Vector%20Search/Day%2051%20-%20Tokens%20BPE%20Sampling%20and%20Hallucination.py) |
-| Day 050 | Dec 20 | 🔁 Week 7 review: Flask vs FastAPI | Same endpoint in both: 18 vs 7 lines, same bad requests compared (FastAPI turns "3" into 3); when to use each | [`Day 50 - Week 7 Review Flask vs FastAPI.py`](./Week-07-FastAPI%20Flask/Day%2050%20-%20Week%207%20Review%20Flask%20vs%20FastAPI.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -97,7 +97,7 @@ The AI brain for **EscortBot**, a ROS 2 banking-assistant robot. Each phase adds
 | 5 | Nov 29-Dec 6 | 👁️ [Computer vision & object detection](./Week-05-Computer%20Vision/) | ✅ Done |
 | 6 | Dec 7-Dec 13 | 🤖 [ROS 2 for the AI brain](./Week-06-ROS2%20Basics/) | ✅ Done |
 | 7 | Dec 14-Dec 20 | ⚡ [FastAPI & Flask from the basics](./Week-07-FastAPI%20Flask/) | ✅ Done |
-| 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | 🟡 In progress |
+| 8 | Dec 21-Dec 27 | 🧬 [Transformers, embeddings & vector search (plain Python first)](./Week-08-Embeddings%20Vector%20Search/) | ✅ Done |
 | 9 | Dec 28-Jan 3 | 🔗 [LangChain from the basics](./Week-09-LangChain%20Basics/) | ⬜ |
 | 10 | Jan 4-Jan 10 | 📚 [RAG done properly](./Week-10-RAG/) | ⬜ |
 | 11 | Jan 11-Jan 17 | 🕸️ [LangGraph from the basics](./Week-11-LangGraph%20Basics/) | ⬜ |
@@ -269,7 +269,7 @@ Click a week to see the daily topics. I tick each day off as I push it.
 - [x] **Day 54** · Thu Dec 24 · Vector databases: FAISS, Chroma, pgvector; HNSW at concept level
 - [x] **Day 55** · Fri Dec 25 · Chunking strategies (fixed, overlap, by heading) + hybrid search (BM25 + semantic)
 - [x] **Day 56** · Sat Dec 26 · 🛠️ **Build:** semantic search over public bank FAQs & SBP consumer guides in plain Python
-- [ ] **Day 57** · Sun Dec 27 · 🔁 Review Week 8 + collect more bank documents, start the 50-question test set (English + Roman Urdu)
+- [x] **Day 57** · Sun Dec 27 · 🔁 Review Week 8 + collect more bank documents, start the 50-question test set (English + Roman Urdu)
 
 </details>
 
