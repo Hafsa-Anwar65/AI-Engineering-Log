@@ -1,0 +1,92 @@
+# 📝 Week 9 · LangChain from the Basics
+
+> My notes, in my own words. One section per day.
+
+**Days this week:**
+[Day 58](#-day-58--why-langchain-messages-prompts-providers) ·
+Day 59 · Day 60 · Day 61 · Day 62 · Day 63 · Day 64
+
+**Goal of the week:** an LLM writes EscortBot's answer from the Week 8 search results, with the source, through LangChain.
+
+---
+
+## 📅 Day 58 · Why LangChain; Messages, Prompts, Providers
+
+**Date:** Dec 28, 2026
+**Code:** [`Day 58 - LangChain Chat Models Messages Prompts.py`](./Day%2058%20-%20LangChain%20Chat%20Models%20Messages%20Prompts.py)
+
+### 1. Messages
+
+Every chat model takes a **list of messages**:
+
+| Type | Who | Example |
+|---|---|---|
+| `SystemMessage` | My rules for the model | "You are EscortBot, a polite robot in a bank..." |
+| `HumanMessage` | The visitor | "Where is the ATM?" |
+| `AIMessage` | The model's reply | "Please follow me..." |
+
+The model **remembers nothing**: turn 2 sends the whole list again (4 messages: system, human, ai, human). That's why long chats get expensive (Day 51).
+
+### 2. Prompt Templates
+
+Fill-in-the-blanks prompts, so the wording lives in one place:
+
+```python
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are EscortBot at {branch}. Reply in {language}. Be brief and polite."),
+    ("human", "{question}"),
+])
+prompt.invoke({"branch": "Demo Bank, Clifton", "language": "Roman Urdu", "question": "Manager kahan hain?"})
+```
+
+**Few-shot** = show 2 examples of the exact answer format I want:
+
+```text
+SystemMessage  Turn the visitor's words into ACTION, DEST and SAY, exactly like the examples.
+HumanMessage   I lost my card
+AIMessage      ACTION=escort DEST=counter SAY=I'm sorry! Let's block it at the counter.
+HumanMessage   hello
+AIMessage      ACTION=answer DEST=none SAY=Welcome to Demo Bank! How can I help?
+HumanMessage   I want to withdraw cash          <- the real question
+```
+
+`MessagesPlaceholder("history")` = a slot where earlier turns get inserted.
+
+### 3. Switching Providers
+
+```python
+PROVIDERS = {"OPENAI_API_KEY": ("openai", "gpt-4o-mini"),
+             "ANTHROPIC_API_KEY": ("anthropic", "claude-haiku-4-5"),
+             "GROQ_API_KEY": ("groq", "llama-3.1-8b-instant"),
+             "OLLAMA": ("ollama", "llama3.2")}           # free, on my own laptop
+model = init_chat_model(model, model_provider=provider, temperature=0.2)
+```
+
+`get_model()` is the **only** place that knows which company I use. All 4 build the right class (`ChatOpenAI`, `ChatAnthropic`, `ChatGroq`, `ChatOllama`) ✅. Change provider = change one environment variable, no code change.
+
+| Provider | Why I'd pick it |
+|---|---|
+| OpenAI / Anthropic | Strongest answers |
+| Groq | Very fast open models (good for a robot that must reply quickly) |
+| Ollama | Free, offline, private: runs on my laptop |
+
+### 4. The First Chain
+
+```python
+chain = prompt | model | StrOutputParser()       # each step's output feeds the next
+chain.invoke({...})   # -> a plain string
+chain.batch([...])    # several at once
+chain.stream({...})   # pieces one by one: the robot can start talking before the answer is done
+```
+
+> ⚠️ I had no API key in this run, so the script used LangChain's **fake chat model**, which returns canned replies in order. That's why "Where is the cash deposit machine?" got a greeting back. The **plumbing** is real (messages, templates, chains, batch, stream); real answers come when I set a key or run Ollama.
+
+### 5. Why LangChain (and When Not)
+
+| ✅ For | ❌ Against |
+|---|---|
+| One interface for every provider | An extra layer to learn |
+| Templates, few-shot, history, streaming, batching built in | For one simple call, the provider's SDK is shorter |
+| Chains now; tools, RAG and LangGraph agents later | It changes fast: pin versions |
+
+---
