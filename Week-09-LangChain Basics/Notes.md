@@ -4,7 +4,7 @@
 
 **Days this week:**
 [Day 58](#-day-58--why-langchain-messages-prompts-providers) ·
-Day 59 · Day 60 · Day 61 · Day 62 · Day 63 · Day 64
+[Day 59](#-day-59--lcel-runnables-pipe-parallel-passthrough) · Day 60 · Day 61 · Day 62 · Day 63 · Day 64
 
 **Goal of the week:** an LLM writes EscortBot's answer from the Week 8 search results, with the source, through LangChain.
 
@@ -90,3 +90,64 @@ chain.stream({...})   # pieces one by one: the robot can start talking before th
 | Chains now; tools, RAG and LangGraph agents later | It changes fast: pin versions |
 
 ---
+
+## 📅 Day 59 · LCEL: Runnables, Pipe, Parallel, Passthrough
+
+**Date:** Dec 29, 2026
+**Code:** [`Day 59 - LCEL Runnables Parallel Passthrough.py`](./Day%2059%20-%20LCEL%20Runnables%20Parallel%20Passthrough.py)
+
+### 1. Runnable = a Lego Brick
+
+Every step (a prompt, a model, a parser, **any** Python function) is a **Runnable** with the same buttons: `.invoke()`, `.batch()`, `.stream()`. Snap them together with `|`.
+
+```python
+clean = RunnableLambda(lambda t: " ".join(t.lower().split()))
+(clean | count_words).invoke("  Where   is the ATM?  ")      # -> 4
+```
+
+### 2. The Building Blocks
+
+| Block | Does | My result |
+|---|---|---|
+| `a \| b` | Output of a → input of b | `clean \| count_words` → 4 |
+| `RunnableParallel` (or a plain dict) | Several steps on the same input, **at the same time** | Two 0.5 s steps → **0.50 s**, not 1.0 s |
+| `RunnablePassthrough()` | Hands the input on unchanged | |
+| `RunnablePassthrough.assign(...)` | Keeps the input dict and **adds** keys | `{question, people}` → `{question, people, words, loud}` |
+| `.batch(..., max_concurrency=n)` | Many inputs, n at a time | 6 × 0.3 s: **1.81 s** → 0.60 s → 0.30 s |
+| `.stream()` | Pieces as they come | `[Please][follow][me]...` |
+| `.with_retry()` | Try again on errors | "ok after 3 tries" |
+| `.with_fallbacks([b])` | If it fails, use b | "backup model answered" |
+| `RunnableBranch` | Pick a path by condition | greeting / card help / FAQ search |
+
+`max_concurrency` = go fast **without** hitting the provider's rate limit.
+
+### 3. Week 8 + LangChain: the Real Pipeline
+
+```python
+rag = (
+    {"context": RunnableLambda(retrieve), "question": RunnablePassthrough()}   # dict = parallel
+    | prompt | model | StrOutputParser()
+)
+```
+
+```text
+question ─┬─> retrieve (my Week 8 hybrid search) ─┐
+          └─> passthrough ─────────────────────────┴─> prompt -> model -> parser -> answer
+```
+
+For "someone stole my card", my search put **real** context into the prompt:
+
+```text
+[consumer_rights_notes.md · Suspicious calls and messages] ... Report a lost card to your bank at once ...
+[demo_bank_guide.md · Cards > Lost or stolen card] ... block it at once in the mobile app under Cards,
+then Block card, or call the 24-hour helpline at 111-000-111 ...
+```
+
+The system prompt says: *answer ONLY from the context, else say you'll call staff*. That's the core idea of RAG (Week 10) in 4 lines.
+
+> ⚠️ Again no API key, so the final answer came from the fake model. Everything **before** the model (search, context, prompt) is real output.
+
+`rag.get_graph().draw_ascii()` draws the whole pipeline (needs `pip install grandalf`).
+
+---
+
