@@ -151,3 +151,83 @@ The system prompt says: *answer ONLY from the context, else say you'll call staf
 
 ---
 
+## 📅 Day 60 · Output Parsers, Structured Output, Chat History
+
+**Date:** Dec 30, 2026
+**Code:** [`Day 60 - Output Parsers Structured Output Chat History.py`](./Day%2060%20-%20Output%20Parsers%20Structured%20Output%20Chat%20History.py)
+
+### 1. Why
+
+A robot can't act on a paragraph like *"Sure! I'll take them to the ATM."* It needs fields it can trust:
+
+```python
+class EscortDecision(BaseModel):
+    action: Literal["escort", "answer", "wait", "call_staff"]
+    destination: Literal["counter", "atm", "manager", "exit"] | None = None
+    say: str = Field(min_length=1, max_length=200)
+    confidence: float = Field(ge=0, le=1)
+```
+
+### 2. Output Parsers
+
+| Parser | Turns the reply into | Note |
+|---|---|---|
+| `StrOutputParser` | A string | Day 58 |
+| `JsonOutputParser` | A dict | Strips the ` ```json ` fence models love to add |
+| `PydanticOutputParser` | An `EscortDecision` object, **checked** | `.get_format_instructions()` writes the "reply in this JSON schema" text for the prompt (1,052 characters) |
+
+It rejected every broken reply I tried:
+
+| Reply | Result |
+|---|---|
+| "Sure! I'll take them to the ATM." | ❌ not JSON |
+| JSON without `say` | ❌ missing field |
+| `"action": "dance"` | ❌ not an allowed action |
+| `"confidence": 1.7` | ❌ must be 0–1 |
+
+### 3. Retry, Then Fall Back
+
+```python
+for attempt in range(1, tries + 1):
+    out = model.invoke(msgs)
+    try:
+        return parser.invoke(out)
+    except OutputParserException as err:
+        msgs += [out, HumanMessage(f"That was not valid. Error: {err}. Reply with JSON only.")]
+return EscortDecision(action="call_staff", say="Let me call a staff member.", confidence=0.0)
+```
+
+Fake model: wrong the first time, right the second → `escort atm after 2 attempts`. If every try fails: **call_staff**. The robot never crashes in front of a customer.
+
+### 4. with_structured_output
+
+```python
+structured = llm.with_structured_output(EscortDecision)
+structured.invoke("I need cash")      # -> EscortDecision(action='escort', destination='atm', ...)
+```
+
+The schema goes to the provider as a **tool / JSON mode**, so the model must fill exactly these fields: no format instructions, no fence stripping. Best choice when the model supports tool calling; parsers are the fallback for models that don't (some small Ollama models).
+
+> ⚠️ Needs a real key, so this part only prints the explanation in my run. Parts 2, 3 and 5 ran for real (with the fake model's replies).
+
+### 5. Chat History per Visitor
+
+```python
+chat = RunnableWithMessageHistory(chain, history_for, input_messages_key="question",
+                                  history_messages_key="history")
+chat.invoke({"question": "Where is the ATM?"}, config={"configurable": {"session_id": "visitor-1"}})
+```
+
+| Turn | Visitor | Messages the model saw |
+|:-:|---|:-:|
+| 1 | visitor-1: "Hi, I'm Ayesha" | 2 |
+| 2 | visitor-1: "Where is the ATM?" | 4 |
+| 3 | visitor-2: "Hello" | 2 (separate history) |
+| 4 | visitor-1: "What did I ask, and what's my name?" | **6** |
+
+Long chats cost more every turn, so `trim_messages(..., strategy="last", include_system=True)` keeps the system message + the last few turns: **21 → 5 messages**.
+
+> 💡 LangChain 1.x marks `RunnableWithMessageHistory` as **deprecated**: memory now lives in **LangGraph** (Week 11). The idea is the same: a history per session id.
+
+---
+

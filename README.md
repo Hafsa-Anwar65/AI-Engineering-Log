@@ -17,9 +17,9 @@
 <!-- STREAK:START -->
 <div align="center">
 
-![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-59%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-59%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-59%20%2F%20162-3B82F6?style=for-the-badge)
+![🔥 Current streak](https://img.shields.io/badge/%F0%9F%94%A5%20Current%20streak-60%20days-FF6B35?style=for-the-badge) ![🏆 Best streak](https://img.shields.io/badge/%F0%9F%8F%86%20Best%20streak-60%20days-F7B32B?style=for-the-badge) ![📅 Days done](https://img.shields.io/badge/%F0%9F%93%85%20Days%20done-60%20%2F%20162-3B82F6?style=for-the-badge)
 
-**59 / 162 days** · 36% complete
+**60 / 162 days** · 37% complete
 
 `███████████░░░░░░░░░░░░░░░░░░░`
 
@@ -34,7 +34,7 @@
 | Dec 7 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 14 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
 | Dec 21 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 | 🟩 |
-| Dec 28 | 🟩 | 🟩 | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
+| Dec 28 | 🟩 | 🟩 | 🟩 | ⬜ | ⬜ | ⬜ | ⬜ |
 
 <sub>🟩 day's topic completed · ⬜ upcoming · 🟥 behind schedule · updates automatically</sub>
 
@@ -49,17 +49,17 @@ I'm **Hafsa Anwar**, an AI & Automation Engineer and Robotics & Intelligent Syst
 
 ## 🔥 Latest
 
-**Days completed:** 59 / 162
+**Days completed:** 60 / 162
 
 | Day | Date | Topic | What I built | Code |
 |---|---|---|---|---|
+| Day 060 | Dec 30 | Output parsers, structured output, chat history | EscortDecision Pydantic schema, JSON/Pydantic parsers reject 4 kinds of bad output, retry then call_staff fallback, chat history per visitor + trimming | [`Day 60 - Output Parsers Structured Output Chat History.py`](./Week-09-LangChain%20Basics/Day%2060%20-%20Output%20Parsers%20Structured%20Output%20Chat%20History.py) |
 | Day 059 | Dec 29 | LCEL: Runnables, pipe, parallel, passthrough | Pipe, RunnableParallel (2 x 0.5 s -> 0.5 s), Passthrough.assign, batch with max_concurrency, stream, retry, fallback, branch; Week 8 search -> prompt pipeline | [`Day 59 - LCEL Runnables Parallel Passthrough.py`](./Week-09-LangChain%20Basics/Day%2059%20-%20LCEL%20Runnables%20Parallel%20Passthrough.py) |
 | Day 058 | Dec 28 | LangChain: chat models, messages, prompts, providers | Messages, prompt templates (few-shot, history slot), one get_model() for OpenAI/Anthropic/Groq/Ollama, prompt | model | parser with invoke/batch/stream | [`Day 58 - LangChain Chat Models Messages Prompts.py`](./Week-09-LangChain%20Basics/Day%2058%20-%20LangChain%20Chat%20Models%20Messages%20Prompts.py) |
 | Day 057 | Dec 27 | 🔁 Week 8 review + 50-question test set | 3rd knowledge doc, 50-question test set (30 English + 20 Roman Urdu), baseline hit@3 0.82 (EN 0.83, Roman Urdu 0.80) | [`Day 57 - Week 8 Review and Test Set.py`](./Week-08-Embeddings%20Vector%20Search/Day%2057%20-%20Week%208%20Review%20and%20Test%20Set.py) |
 | Day 056 | Dec 26 | 🛠️ Week 8 build: bank FAQ semantic search | Hybrid search engine over my bank notes + SBP-based notes: hit@3 0.846, 5/6 off-topic refused, FastAPI /search, 8 tests | [`FAQ search`](./Week-08-Embeddings%20Vector%20Search/Day%2056%20-%20Bank%20FAQ%20Semantic%20Search/) |
 | Day 055 | Dec 25 | Chunking + hybrid search | 3 chunkers x 3 retrievers on 16 questions: heading chunks + hybrid (BM25 + semantic, RRF) best, MRR 0.76; BM25 by hand | [`Day 55 - Chunking and Hybrid Search.py`](./Week-08-Embeddings%20Vector%20Search/Day%2055%20-%20Chunking%20and%20Hybrid%20Search.py) |
 | Day 054 | Dec 24 | Vector databases: FAISS, Chroma, pgvector, HNSW | 200k vectors: HNSW ~90x faster than exact at 99% recall; Chroma with metadata filters; pgvector SQL | [`Day 54 - Vector Databases FAISS Chroma HNSW.py`](./Week-08-Embeddings%20Vector%20Search/Day%2054%20-%20Vector%20Databases%20FAISS%20Chroma%20HNSW.py) |
-| Day 053 | Dec 23 | Embeddings & cosine similarity | Cosine by hand, semantic search over 10k bank questions: right intent 70.2% (top-5 87.9%); SDK path ready | [`Day 53 - Embeddings and Cosine Similarity.py`](./Week-08-Embeddings%20Vector%20Search/Day%2053%20-%20Embeddings%20and%20Cosine%20Similarity.py) |
 
 📒 Full day-by-day history: [LOG.md](./LOG.md)
 
@@ -284,7 +284,7 @@ Click a week to see the daily topics. I tick each day off as I push it.
 
 - [x] **Day 58** · Mon Dec 28 · Why LangChain; chat models & messages, prompt templates, switching providers (OpenAI, Anthropic, Groq, Ollama)
 - [x] **Day 59** · Tue Dec 29 · LCEL: Runnables, the | pipe, RunnableParallel, RunnablePassthrough, streaming & batch
-- [ ] **Day 60** · Wed Dec 30 · Output parsers & with_structured_output (Pydantic); chat history
+- [x] **Day 60** · Wed Dec 30 · Output parsers & with_structured_output (Pydantic); chat history
 - [ ] **Day 61** · Thu Dec 31 · Document loaders (PDF, web, CSV), text splitters, embeddings, vector stores, retrievers
 - [ ] **Day 62** · Fri Jan 1 · Tools (@tool), bind_tools & tool calling, a first simple agent; set up LangSmith tracing
 - [ ] **Day 63** · Sat Jan 2 · 🛠️ **Build:** chat-with-bank-docs bot in LangChain
